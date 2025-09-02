@@ -20,10 +20,7 @@ PRODUCTS_CLEANED_STREAM = "products_cleaned_stream"
 STORES_CLEANED_STREAM = "stores_cleaned_stream"
 SALES_CLEANED_STREAM = "sales_cleaned_stream"
 
-GOLD_DENORMALIZED_SALES_FACTS = f"{GOLD_SCHEMA}.denormalized_sales_facts"
-GOLD_DAILY_SALES_BY_STORE = f"{GOLD_SCHEMA}.gold_daily_sales_by_store"
-GOLD_PRODUCT_PERFORMANCE = f"{GOLD_SCHEMA}.gold_product_performance"
-GOLD_CUSTOMER_LIFETIME_VALUE = f"{GOLD_SCHEMA}.gold_customer_lifetime_value"
+
 
 RAW_DATA_PATH = "/Volumes/apparel_store/00_landing/streaming"
 # -----------------------------------------
@@ -182,7 +179,7 @@ def customers_cleaned_view():
 @dlt.expect_all_or_drop(
    { 
     "valid_product_id":"product_id IS NOT NULL",
-    "valid_price_range": "price BETWEEN 0 AND 10000"
+    "valid_price_range": "price > 0 AND price < 10000"
     }
 )
 @dlt.expect_all(
@@ -239,6 +236,3 @@ def sales_cleaned_view():
     return df
 
 
-# -----------------------------------------
-# 03 GOLD: Denormalized Analytics and Aggregates
-# -----------------------------------------
